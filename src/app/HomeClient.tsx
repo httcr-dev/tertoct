@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { useAuth } from "@/components/auth/AuthProvider";
 import { PageLoader } from "@/components/ui/PageLoader";
 import type { Plan } from "@/lib/types";
+import { WhatsAppButton } from "@/components/landing/WhatsAppButton";
 import { PlansSection } from "@/components/landing/PlansSection";
 import { CoachesSection } from "@/components/landing/CoachesSection";
 import { FeedbackWall } from "@/components/landing/FeedbackWall";
@@ -71,6 +72,12 @@ export function HomeClient({
 
         <LandingContact />
       </main>
+
+      <div className="fixed inset-x-4 bottom-4 z-20 sm:hidden">
+        <WhatsAppButton className="w-full" compact>
+          Aula experimental
+        </WhatsAppButton>
+      </div>
     </div>
   );
 }

@@ -232,6 +232,8 @@ export function StudentDashboard() {
     const deadlineMinutes = parseHHmm(selectedClass.checkinDeadlineTime);
     if (deadlineMinutes == null) return false;
     const deadlineAt = utcDateAtLocalTime(selectedDateKey, deadlineMinutes, -180);
+    // Intentional wall-clock read: recomputed whenever the class/date changes.
+    // eslint-disable-next-line react-hooks/purity
     return Date.now() <= deadlineAt.getTime();
   }, [selectedClass, selectedDateKey, isSelectedDateToday]);
 
