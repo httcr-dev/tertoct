@@ -96,9 +96,6 @@ export function useCoachDashboardData(options: UseCoachDashboardDataOptions) {
     if (!options.loadCheckinCounts) return;
 
     let cancelled = false;
-    setBootstrap((prev) =>
-      prev.checkins ? prev : { ...prev, checkins: false },
-    );
 
     const loadCounts = async () => {
       try {
@@ -150,9 +147,6 @@ export function useCoachDashboardData(options: UseCoachDashboardDataOptions) {
     if (!options.loadRecentCheckins) return;
 
     let cancelled = false;
-    setBootstrap((prev) =>
-      prev.recent ? prev : { ...prev, recent: false },
-    );
 
     const loadRecent = async () => {
       try {

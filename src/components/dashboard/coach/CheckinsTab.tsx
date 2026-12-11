@@ -37,12 +37,11 @@ export function CheckinsTab({
   });
   const [viewMode, setViewMode] = useState<ViewMode>("day");
   const [weekCheckins, setWeekCheckins] = useState<CheckIn[]>([]);
-  const [isLoadingWeekData, setIsLoadingWeekData] = useState(false);
+  const [isLoadingWeekData, setIsLoadingWeekData] = useState(true);
 
   // Semana atual (Seg–Sex): usada no gráfico em ambos os modos e na lista "Semana atual"
   useEffect(() => {
     let cancelled = false;
-    setIsLoadingWeekData(true);
     const loadWeekData = async () => {
       try {
         const allWeekCheckins = await fetchCurrentWeekCheckins();
