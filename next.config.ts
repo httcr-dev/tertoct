@@ -1,31 +1,20 @@
 import type { NextConfig } from "next";
 import os from "node:os";
 
-function devServerPort(): string {
-  const argv = process.argv;
-  const pIdx = argv.indexOf("-p");
-  if (pIdx !== -1 && argv[pIdx + 1]) return argv[pIdx + 1]!;
-  const portArg = argv.find((a) => a.startsWith("--port="));
-  if (portArg) return portArg.split("=")[1] ?? "3000";
-  return process.env.PORT ?? "3000";
-}
-
 function e2eDevOrigins(): string[] {
   if (process.env.NEXT_PUBLIC_E2E !== "true") return [];
-  const port = devServerPort();
-  return [`http://127.0.0.1:${port}`, `http://localhost:${port}`];
+  return ["127.0.0.1", "localhost"];
 }
 
 function lanHttpDevOrigins(): string[] {
   if (process.env.NODE_ENV !== "development") return [];
-  const port = devServerPort();
   return Object.values(os.networkInterfaces())
     .flat()
     .filter(
       (n): n is NonNullable<typeof n> & { address: string } =>
         Boolean(n && !n.internal && n.family === "IPv4"),
     )
-    .map((n) => `http://${n.address}:${port}`);
+    .map((n) => n.address);
 }
 
 const extraDevOrigins = process.env.ALLOWED_ORIGINS
