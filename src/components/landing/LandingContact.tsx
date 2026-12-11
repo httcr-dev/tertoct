@@ -65,6 +65,10 @@ export function LandingContact() {
           </svg>
         </a>
       </div>
+
+      <p className="mt-6 text-xs font-semibold uppercase tracking-widest text-zinc-500">
+        Horário: das 06h às 20h
+      </p>
     </section>
   );
 }

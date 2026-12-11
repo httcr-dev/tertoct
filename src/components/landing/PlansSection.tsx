@@ -26,6 +26,13 @@ export function PlansSection({ plans, loadingLandingData }: PlansSectionProps) {
     });
   }, [plans, sortOrder]);
 
+  // Highlight the middle plan by price (best balance between cost and frequency).
+  const featuredPlanId = useMemo(() => {
+    if (plans.length < 3) return null;
+    const byPrice = [...plans].sort((a, b) => a.price - b.price);
+    return byPrice[Math.floor(byPrice.length / 2)]?.id ?? null;
+  }, [plans]);
+
   useEffect(() => {
     if (plans.length === 0 || loadingLandingData) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -119,12 +126,23 @@ export function PlansSection({ plans, loadingLandingData }: PlansSectionProps) {
             />
           </div>
         ) : sortedPlans.length > 0 ? (
-          sortedPlans.map((plan) => (
+          sortedPlans.map((plan) => {
+            const featured = plan.id === featuredPlanId;
+            return (
             <article
               key={plan.id}
               data-plan-card
-              className={CARD_CLASS}
+              className={
+                featured
+                  ? `${CARD_CLASS} !border-[#c29b62] shadow-[0_0_40px_rgba(194,155,98,0.2)]`
+                  : CARD_CLASS
+              }
             >
+              {featured && (
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-[#c29b62] px-3 py-1 text-[10px] font-black uppercase tracking-widest text-black">
+                  Mais escolhido
+                </span>
+              )}
               <div className="pointer-events-none absolute inset-0 rounded-2xl bg-gradient-to-br from-[#c29b62]/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
               <div className="relative">
@@ -172,7 +190,8 @@ export function PlansSection({ plans, loadingLandingData }: PlansSectionProps) {
                 </div>
               )}
             </article>
-          ))
+            );
+          })
         ) : (
           <>
             {[
