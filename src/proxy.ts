@@ -51,7 +51,7 @@ function buildCsp(nonce: string): string {
     `script-src ${scriptSrc}`,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: https: blob:",
-    `connect-src 'self' https: *.google-analytics.com https://*.googleapis.com https://*.gstatic.com https://*.firebaseio.com https://*.cloudfunctions.net wss://*.firebaseio.com${emulatorSrc ? ` ${emulatorSrc}` : ""}`,
+    `connect-src 'self' https://*.google-analytics.com https://va.vercel-scripts.com https://vitals.vercel-insights.com https://*.googleapis.com https://*.gstatic.com https://*.firebaseio.com https://*.cloudfunctions.net wss://*.firebaseio.com${emulatorSrc ? ` ${emulatorSrc}` : ""}`,
     "frame-src https://accounts.google.com https://*.firebaseapp.com",
     "font-src 'self' data: https://fonts.gstatic.com",
     "base-uri 'self'",

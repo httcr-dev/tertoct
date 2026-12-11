@@ -16,8 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TertoCT Gym",
-  description: "Check-in system for TertoCT Gym",
+  title: "TertoCT Gym | Academia de Boxe em Maringá",
+  description:
+    "Academia de boxe em Maringá, PR. Agende sua aula experimental e conheça nossos planos.",
 };
 
 export default async function RootLayout({
